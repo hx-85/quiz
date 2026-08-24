@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>改革开放史题库</title>
+<script src="题库数据.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: linear-gradient(165deg, #fff0f5 0%, #fdf2ff 45%, #eef7ff 100%);
+    min-height: 100vh;
+    color: #4a3a45;
+    padding-bottom: 40px;
+  }
+  .app-header {
+    text-align: center;
+    padding: 34px 16px 18px;
+  }
+  .logo { font-size: 46px; }
+  .app-header h1 {
+    font-size: 30px;
+    background: linear-gradient(90deg, #ff6b9d, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 6px 0 6px;
+  }
+  .greet { color: #9b8aa0; font-size: 15px; }
+  .tabbar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 14px 18px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: none;
+    background: #fff;
+    color: #a08498;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 107, 157, 0.12);
+    transition: all .2s;
+  }
+  .tab-btn.on {
+    background: linear-gradient(90deg, #ff6b9d, #a78bfa);
+    color: #fff;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 14px; }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(255, 107, 157, 0.14);
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .view[hidden] { display: none; }
+  h2 { font-size: 20px; color: #ff5f93; margin-bottom: 16px; }
+  h3 { font-size: 18px; color: #ff5f93; margin-bottom: 12px; }
+  .form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #f3e3ee;
+  }
+  .form-row label { color: #7d6a78; font-weight: 600; }
+  select {
+    border: 2px solid #ffd6e4;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: #5a4752;
+    background: #fffafb;
+    outline: none;
+  }
+  .check-line { cursor: pointer; }
+  .check-line input { margin-right: 8px; accent-color: #ff6b9d; }
+  .btn {
+    display: inline-block;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    color: #8a6a7c;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary {
+    background: linear-gradient(90deg, #ff6b9d, #a78bfa);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(255, 107, 157, 0.35);
+  }
+  .btn.ghost { background: transparent; box-shadow: none; color: #b08da0; }
+  .btn.small { padding: 8px 16px; font-size: 14px; }
+  .btn.big { width: 100%; margin-top: 18px; font-size: 18px; padding: 15px; }
+  .stats-line { margin-top: 16px; font-size: 13px; color: #a08a97; text-align: center; }
+  .stats-line b { color: #ff5f93; }
+
+  /* 做题 */
+  .quiz-top { position: relative; }
+  .quiz-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  #quizPos { font-weight: 700; color: #5a4752; }
+  .badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    background: #b8a3c4;
+  }
+  .badge.single { background: #ff8fb2; }
+  .badge.multi { background: #a78bfa; }
+  .badge.judge { background: #5cc8b4; }
+  .badge.fill { background: #6db7f5; }
+  .badge.short { background: #f5b06d; }
+  .badge.warn { background: #ffb84d; }
+  .progress { height: 10px; background: #f6e8f2; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  #progressBar { height: 100%; width: 0; background: linear-gradient(90deg, #ff6b9d, #a78bfa); border-radius: 999px; transition: width .3s; }
+  #btnSubmit { position: absolute; top: 18px; right: 18px; }
+  .q-text { font-size: 17px; line-height: 1.75; margin-bottom: 18px; color: #4a3a45; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 2px solid #f3e3ee;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all .15s;
+    background: #fffafb;
+  }
+  .opt:hover { border-color: #ffb7d0; }
+  .opt:has(input:checked) { border-color: #ff6b9d; background: #fff0f5; }
+  .opt input { margin-top: 3px; accent-color: #ff6b9d; }
+  .hint { font-size: 12px; color: #b08da0; margin-bottom: 4px; }
+  .judge-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .judge-btn {
+    flex: 1;
+    min-width: 140px;
+    border: 2px solid #f3e3ee;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #7d6a78;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .judge-btn.on { border-color: #ff6b9d; background: #fff0f5; color: #ff5f93; }
+  .fill-row { display: flex; flex-direction: column; gap: 10px; }
+  .fill-input {
+    border: 2px solid #ffd6e4;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+    outline: none;
+    background: #fffafb;
+  }
+  .fill-input:focus { border-color: #ff6b9d; }
+  .short-area {
+    width: 100%;
+    border: 2px solid #ffd6e4;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.6;
+    outline: none;
+    background: #fffafb;
+    resize: vertical;
+  }
+  .short-area:focus { border-color: #ff6b9d; }
+  .quiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  .quiz-nav .btn { min-width: 130px; }
+  .quiz-nav .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  /* 结果 */
+  .result-card { text-align: center; }
+  .ring-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+  .ring {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: conic-gradient(#ff6b9d var(--p, 0%), #f6e8f2 0);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring-in {
+    width: 128px; height: 128px; border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: #ff5f93;
+  }
+  .encourage { font-size: 18px; font-weight: 700; color: #a05f8a; margin-bottom: 14px; }
+  .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { font-size: 13px; padding: 6px 14px; border-radius: 999px; background: #fff0f5; color: #a05f8a; }
+  .chip.ok { background: #e7f9f0; color: #2fa06b; }
+  .chip.bad { background: #ffecec; color: #d95757; }
+  .chip.gray { background: #f2f2f5; color: #888; }
+  .chip.warn { background: #fff4dc; color: #c08a1e; }
+  .save-tip { font-size: 12px; color: #a08a97; margin-bottom: 16px; }
+  .result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .review-item {
+    border-left: 5px solid #e8e8ec;
+    background: #fbfbfd;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.ok { border-left-color: #3fc184; background: #f4fcf8; }
+  .review-item.bad { border-left-color: #f0726f; background: #fff6f5; }
+  .review-item.pending { border-left-color: #ffb84d; background: #fffbf2; }
+  .review-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .review-num { font-size: 13px; color: #a08a97; }
+  .verdict { margin-left: auto; font-size: 13px; font-weight: 700; }
+  .verdict.ok { color: #2fa06b; }
+  .verdict.bad { color: #d95757; }
+  .verdict.pending { color: #c08a1e; }
+  .review-q { font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
+  .review-row { font-size: 14px; line-height: 1.7; color: #6a5563; }
+  .lbl { color: #a08a97; }
+  .correct-ans { color: #2fa06b; font-weight: 700; }
+  .review-note { font-size: 12px; color: #b08da0; margin-top: 6px; }
+  .judge-self { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .jbtn { border: 2px solid #f3e3ee; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: #8a6a7c; }
+  .jbtn.on.ok { border-color: #3fc184; background: #e7f9f0; color: #2fa06b; }
+  .jbtn.on.bad { border-color: #f0726f; background: #ffecec; color: #d95757; }
+
+  /* 成绩与错题 */
+  .score-summary { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .s-card { flex: 1; min-width: 110px; background: #fff0f5; border-radius: 14px; padding: 14px; text-align: center; }
+  .s-card b { display: block; font-size: 24px; color: #ff5f93; }
+  .s-card span { font-size: 12px; color: #a08a97; }
+  .score-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px dashed #f3e3ee; font-size: 13px; color: #6a5563; flex-wrap: wrap;
+  }
+  .score-row:last-child { border-bottom: none; }
+  .s-idx { font-weight: 700; color: #ff5f93; }
+  .s-rate { font-weight: 800; color: #2fa06b; }
+  .empty { text-align: center; color: #b08da0; padding: 20px 0; }
+  .wrong-head { display: flex; justify-content: space-between; align-items: center; }
+  #btnWrongQuiz { width: 100%; margin-bottom: 16px; }
+
+  footer { text-align: center; font-size: 12px; color: #b8a3c4; padding: 16px; }
+  #toast {
+    position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%) translateY(20px);
+    background: rgba(74, 58, 69, .92); color: #fff; padding: 10px 22px; border-radius: 999px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 99;
+    max-width: 88%; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 520px) {
+    .app-header h1 { font-size: 24px; }
+    .q-text { font-size: 16px; }
+    #btnSubmit { position: static; margin-bottom: 12px; }
+    .quiz-top { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="logo">🌸</div>
+  <h1>改革开放史题库</h1>
+  <p class="greet">每天进步一点点，练题打卡，轻松掌握知识点 💪</p>
+</header>
+<nav class="tabbar">
+  <button class="tab-btn on" data-view="home">📝 开始做题</button>
+  <button class="tab-btn" data-view="scores">🏆 成绩记录</button>
+  <button class="tab-btn" data-view="wrong">📕 错题本</button>
+</nav>
+<main class="container">
+  <section id="view-home" class="view card">
+    <h2>🎀 出题设置</h2>
+    <div class="form-row"><label>章节</label>
+      <select id="setupSection">
+        <option value="all">全部章节</option>
+      </select>
+    </div>
+    <div class="form-row"><label>题型</label>
+      <select id="setupType">
+        <option value="all">全部题型</option>
+        <option value="single">单选题</option>
+        <option value="multi">多选题</option>
+        <option value="judge">判断题</option>
+        <option value="fill">填空题</option>
+        <option value="short">简答题</option>
+      </select>
+    </div>
+    <div class="form-row"><label>出题方式</label>
+      <select id="setupOrder">
+        <option value="order">顺序出题</option>
+        <option value="random">随机出题</option>
+      </select>
+    </div>
+    <div class="form-row"><label>题量</label>
+      <select id="setupCount">
+        <option value="all">全部题目</option>
+        <option value="10">10 题</option>
+        <option value="20">20 题</option>
+        <option value="30">30 题</option>
+        <option value="50">50 题</option>
+      </select>
+    </div>
+    <div class="form-row"><label class="check-line"><input type="checkbox" id="setupPending"> 包含“答案待确认”的题目（不计分）</label></div>
+    <button class="btn primary big" id="btnStart">开始做题 💪</button>
+    <p class="stats-line" id="homeStats"></p>
+  </section>
+
+  <section id="view-quiz" class="view" hidden>
+    <div class="card quiz-top">
+      <div class="quiz-meta">
+        <span id="quizPos">第 1 / 10 题</span>
+        <span id="quizType" class="badge">单选题</span>
+        <span id="quizPending" class="badge warn" hidden>答案待确认</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <button class="btn ghost small" id="btnSubmit">交卷 ✅</button>
+    </div>
+    <div class="card qcard">
+      <p class="q-text" id="quizQ"></p>
+      <div id="quizOpts"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn ghost" id="btnPrev">◀ 上一题</button>
+      <button class="btn primary" id="btnNext">下一题 ▶</button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view" hidden>
+    <div class="card result-card">
+      <div class="ring-wrap"><div class="ring" id="ring"><div class="ring-in"><span id="ringNum">0%</span></div></div></div>
+      <p class="encourage" id="encourage"></p>
+      <div class="chips" id="resultChips"></div>
+      <p class="save-tip">✅ 本次成绩已自动保存到「成绩记录」</p>
+      <div class="result-actions">
+        <button class="btn primary" id="btnRetryWrong">重做错题 💪</button>
+        <button class="btn" id="btnAgain">再练一次 🔁</button>
+        <button class="btn ghost" id="btnHome">返回首页 🏠</button>
+      </div>
+    </div>
+    <div class="card review-card"><h3>📖 逐题回顾</h3><div id="reviewList"></div></div>
+  </section>
+
+  <section id="view-scores" class="view" hidden>
+    <div class="card">
+      <h3>🏆 成绩统计</h3>
+      <div class="score-summary" id="scoreSummary"></div>
+      <div id="scoreList"></div>
+      <button class="btn ghost small" id="btnClearScores">🗑 清空成绩记录</button>
+    </div>
+  </section>
+
+  <section id="view-wrong" class="view" hidden>
+    <div class="card">
+      <div class="wrong-head"><h3>📕 错题本</h3><button class="btn ghost small" id="btnClearWrong">🗑 清空错题本</button></div>
+      <button class="btn primary" id="btnWrongQuiz">重练错题 💪</button>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+</main>
+<footer>改革开放史题库 · 题库数据可在同目录「题库数据.js」中修改，刷新页面即可生效 📖</footer>
+<div id="toast"></div>
+<script src="题库应用.js"></script>
+</body>
+</html>
