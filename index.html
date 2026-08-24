@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>黄小英专属题库</title>
+<script>// 黄小英专属题库 - 题库数据
+// 格式说明：每题一个对象，字段含义：
+//   id      题号（与原始题库对应）
+//   type    single=单选  multi=多选  judge=判断  fill=填空  short=简答
+//   q       题干（填空处用 ______ 或（ ））
+//   options 选项数组（单选/多选用），判断题固定为 正确/错误，不用写
+//   answer  答案：单选/判断=选项序号(0开始)；多选=序号数组；填空/简答=答案文本
+//   pending true 表示答案待确认（默认不计分，可在设置中开启）
+//   note    修改说明（可删除）
+window.QUESTION_BANK = [
+{"id":1,"type":"fill","q":"密封钉有效深度______。","answer":"0.4mm≤h≤1.2mm"},
+{"id":2,"type":"fill","q":"密封钉焊接清洗次数______。","answer":"1~3","note":"原题“焊解”已改为“焊接”"},
+{"id":3,"type":"single","q":"补焊前应标注补焊次数，并给补焊电芯戴上绝缘帽保护，补焊不得超过（ ）。","options":["1次","2次","3次","4次"],"answer":2,"pending":true},
+{"id":4,"type":"fill","q":"密封钉车间环境温度______℃。","answer":"25±5"},
+{"id":5,"type":"fill","q":"密封钉保护气（氮气）压力______。","answer":"0.3~0.8MPa"},
+{"id":6,"type":"fill","q":"密封钉焊接机的冷水机水温______。","answer":"10~30℃"},
+{"id":7,"type":"single","q":"发生安全事故时报警电话分别是：匪警___、火警___、交通事故___、急救___；使用灭火器时，喷射口应对准火焰的（ ）。","options":["110、119、122、120；上部","119、110、120、122；中部","110、119、120、122；根部","122、119、110、120；根部"],"answer":2},
+{"id":8,"type":"fill","q":"事故发生的主要原因：______。","answer":"人的不安全行为"},
+{"id":9,"type":"single","q":"《劳动法》规定，从事（ ）的劳动者必须经过专门的培训并取得相应的作业资格。","options":["机械操作","特种作业","高危作业","生产操作"],"answer":1},
+{"id":10,"type":"single","q":"我国的安全生产方针是（ ）。","options":["安全第一、预防为主","安全第一、综合治理","预防为主、综合治理","安全第一、预防为主、综合治理"],"answer":3},
+{"id":11,"type":"single","q":"在生产过程中违反单位制定的各项规章制度，包括违反工艺、安全管理等方面规定（ ）。","options":["违章指挥","违章操作","违反劳动纪律","违反上级要求"],"answer":1},
+{"id":12,"type":"single","q":"要做到“安全第一”就必须（ ）。","options":["实行“安全优先原则”","将高危作业统统关掉","提高系统的安全系数","提高劳动生产率"],"answer":0},
+{"id":13,"type":"judge","q":"当酒精着火燃烧时，不可以采用喷水灭火方式。","answer":0},
+{"id":14,"type":"single","q":"“必须戴安全帽”属于安全标志中的（ ）。","options":["强制性标志","指令标志","警告标志","指示标志"],"answer":1},
+{"id":15,"type":"fill","q":"《中华人民共和国安全生产法》（2014年修正版）的施行日期是______。","answer":"2014年12月1日","note":"原题表述不完整，已修正"},
+{"id":16,"type":"single","q":"按照国家标准《火灾分类》（GB/T4968-2008）的规定，火灾分为（ ）类。","options":["三类","四类","五类","六类"],"answer":3},
+{"id":17,"type":"single","q":"连续出现（ ）个坏品，立即通知技术员或组长。","options":["2个","3个","4个","5个"],"answer":1,"pending":true},
+{"id":18,"type":"single","q":"两小时内出现（ ）个坏品，立即通知技术员或组长。","options":["2个","3个","4个","5个"],"answer":3,"pending":true},
+{"id":19,"type":"single","q":"根据正极材料的不同，锂离子电池可分为（ ）和（ ）等。其中电池（ ）和（ ）使用的金属资源储量丰富、成本较低且环境友好，广泛应用于储能电池，或将成为储能电池的主要选择之一。","options":["钴酸锂电池、锰酸锂电池、磷酸铁锂电池、三元锂电池；安全性优良、循环寿命高","钴酸锂电池、锰酸锂电池、磷酸铁锂电池；安全性优良、循环寿命高","钴酸锂电池、锰酸锂电池、磷酸铁锂电池、钠离子电池；安全性优良、循环寿命高","钴酸锂电池、锰酸锂电池、三元锂电池；安全性不足、循环寿命高"],"answer":2,"note":"原题选项有错别字（钻/电元），已修正"},
+{"id":20,"type":"single","q":"《变化点管理规定》中5M1E中的“1E”代表什么（ ）。","options":["材料","方法","测量","环境"],"answer":3},
+{"id":21,"type":"single","q":"根据《生产车间工作环境管理规定》，10万级生产车间洁净度5um/ft³对应（ ）。","options":["83","830","8300","8"],"answer":1},
+{"id":22,"type":"single","q":"生产过程中若遇到紧急情况，应立即按（ ）。","options":["防护罩","停止按钮","急停按钮","切断电源"],"answer":2},
+{"id":23,"type":"single","q":"进行设备清洁时，操作员用（ ）擦拭。","options":["酒精","自来水","去离子水","干擦"],"answer":0,"pending":true},
+{"id":24,"type":"fill","q":"密封钉的PPM是______。","answer":"15"},
+{"id":25,"type":"single","q":"氮质检，以（ ）判断质量是否合格。","options":["气密性","重量","外观","注液量"],"answer":0},
+{"id":26,"type":"single","q":"关于二次氦检设备说法正确的是（ ）。","options":["检测电池是否漏气","检测电池重量是否合格","检测氦气浓度","检测氮气"],"answer":0,"note":"原选项C/D重复，已修正；氦检用于检测漏气"},
+{"id":27,"type":"single","q":"二次氦检原理：检测什么浓度判断电池是否漏气（ ）。","options":["氧气","氦气","氮气","二氧化碳"],"answer":1,"note":"原选项B/C重复，已改为氦气"},
+{"id":28,"type":"single","q":"有关焊接设备说法正确的是（ ）。","options":["定位夹紧气缸气压值需要有气压监控及报警功能，气压波动≤0.03MPa","定位夹紧气缸气压值需要有气压监控及报警功能，气压波动≤0.04MPa","定位夹紧气缸气压值需要有气压监控及报警功能，气压波动≤0.05MPa","定位夹紧气缸气压值需要有气压监控及报警功能，气压波动≤0.06MPa"],"answer":0,"pending":true,"note":"原题“加紧”已改为“夹紧”"},
+{"id":29,"type":"single","q":"上岗需要佩戴或配备的劳保用品有哪些（ ）。","options":["劳保鞋、安全帽","口罩、PVC手套","无尘服","以上都是"],"answer":3},
+{"id":30,"type":"single","q":"设备工作环境温度是（ ）。","options":["25","25±3℃","26±3℃","27±3℃"],"answer":1,"pending":true},
+{"id":31,"type":"single","q":"关于顶盖满焊设备说法错误的是（ ）。","options":["滚压后电池长边焊缝侧面突起 < 0.06mm","垂直滚压角度可调范围为0-10°","标准Master测试电阻≥1MΩ","除尘口风速越大越好"],"answer":3},
+{"id":32,"type":"single","q":"下面设备日常点检中，不属于点检项的是（ ）。","options":["检查总气压","检查激光器离焦量","检查铜压头有无破损，除尘管道有无破损","检查铝壳表面有无划痕"],"answer":3},
+{"id":33,"type":"single","q":"以下哪种物料为密封钉焊接工序开机前检查物料？","options":["蓝膜","电解液","铝钉","密封胶钉"],"answer":2,"pending":true},
+{"id":34,"type":"single","q":"操作机器需佩戴以下哪种证件？","options":["毕业证","上岗证","离岗证","合格证"],"answer":1},
+{"id":35,"type":"single","q":"清洁作业时以下部件哪个可以取下检查？","options":["机械手夹爪","焊接夹具","操作面板","激光保护镜片"],"answer":3},
+{"id":36,"type":"single","q":"清洁进、出料拉带时的方向为？","options":["由内而外","逆时针方向","由左至右","顺时针方向"],"answer":0},
+{"id":37,"type":"single","q":"进行防错作业时，设备应在什么状态？","options":["停机状态","正常运行状态","报警状态","急停状态"],"answer":0},
+{"id":38,"type":"single","q":"整理“要”与“不要”的分类标准中，下列哪些属于“不要”的范畴？（ ）","options":["偶尔使用的工具、设备、工具夹","老旧无用的报表、账本","尚有使用价值的边料","附属设备（工作台、物料架）"],"answer":1},
+{"id":39,"type":"single","q":"对“要”的物品放置位置，根据什么来决定。（ ）","options":["使用价值","物品数量","使用频率","重要程度"],"answer":2},
+{"id":40,"type":"single","q":"部门的成品、半成品、原材料分类放置后，标识明确，这属于6S中哪项管理内容？","options":["整理","整顿","清洁","安全"],"answer":1},
+{"id":41,"type":"single","q":"管理中红色代表什么？（ ）","options":["警告、危险、不良、不合格和重点、突出","喜庆","美观","安全"],"answer":0},
+{"id":42,"type":"single","q":"下列不属于6S管理项目的是（ ）。","options":["整理","整顿","节约","素养"],"answer":2},
+{"id":43,"type":"single","q":"公司哪些地方需要进行整理整顿（ ）。","options":["工作现场","全公司每个地方","办公室","仓库"],"answer":1},
+{"id":44,"type":"judge","q":"密封钉焊接机可不做拉爆开机生产。","answer":1},
+{"id":45,"type":"judge","q":"焊接夹爪清洁标准：夹爪及盖板表面无灰尘、无油污、无铁屑。","answer":0},
+{"id":46,"type":"judge","q":"二次注液补液电芯可直接投入密封钉焊接。","answer":1,"pending":true},
+{"id":47,"type":"judge","q":"密封钉焊接机应等待金相和拉爆合格方可生产。","answer":0},
+{"id":48,"type":"judge","q":"密封铝片脏污还可用于密封钉焊接。","answer":1},
+{"id":49,"type":"judge","q":"员工进入工厂后，需要按照规定的行走路线行走；对于禁止区域，需要请示领导方可进入。","answer":0},
+{"id":50,"type":"judge","q":"员工有意见时，可以越级上报。","answer":1,"pending":true},
+{"id":51,"type":"judge","q":"车间内的电气设备发生故障，应立即请安全生产管理人员来检修。","answer":1},
+{"id":52,"type":"judge","q":"根据分析，造成事故的“人为因素”主要是违章操作和违反劳动纪律两方面。","answer":0,"pending":true,"note":"原题“分选”已改为“分析”"},
+{"id":53,"type":"judge","q":"生产车间内发生的生产安全事故原因是多方面的，但主要是“物的因素”。","answer":1},
+{"id":54,"type":"judge","q":"在生产过程中，发现安全防护装置对操作带来不便，可以不用或者拆除。","answer":1},
+{"id":55,"type":"judge","q":"安全生产作业中的四不伤害原则是：不伤害自己、不伤害他人、不被他人伤害、不被伤害。","answer":1},
+{"id":56,"type":"judge","q":"电闸箱内可以放置水杯、手套、工具等，便于使用时拿取。","answer":1},
+{"id":57,"type":"judge","q":"使用手持电动工具必须绝缘可靠，有良好的接地或接零保护，并戴上绝缘手套。","answer":0},
+{"id":58,"type":"judge","q":"安全生产应建立在生产经营单位负责、政府监督、国家监察和中介机构提供的服务基础上。","answer":1},
+{"id":59,"type":"judge","q":"严禁任何人攀登调运中的物体，以及在吊钩下通过和停留。","answer":0},
+{"id":60,"type":"judge","q":"密封钉焊接的功能是对一注的电芯进行焊接。","answer":1},
+{"id":61,"type":"judge","q":"当设备出现报警，应当复位后继续启动。","answer":1},
+{"id":62,"type":"judge","q":"“一注-高温静置-预充-二注-密封钉-二次氦检”这样的工序顺序是对的。","answer":0,"note":"原题“二柱”已改为“二注”"},
+{"id":63,"type":"judge","q":"密封钉焊接操作需要注意，焊接功率过高或过低均会导致钉焊接失败。","answer":0,"note":"原答案B与事实矛盾，已改为正确"},
+{"id":64,"type":"judge","q":"满焊焊接设备中激光头焊接速度可以人工随意调整。","answer":1},
+{"id":65,"type":"judge","q":"开班需要做好首件、清洁，并确认各项参数符合文件才能正常进行生产。","answer":0},
+{"id":66,"type":"judge","q":"三色灯黄色是指设备故障。","answer":1},
+{"id":67,"type":"judge","q":"清洁铝钉振动盘时无需把铝钉清出。","answer":1},
+{"id":68,"type":"judge","q":"生产前需确认激光器参数与CP及规格书一致。","answer":0,"note":"原答案B疑为笔误，已改为正确"},
+{"id":69,"type":"judge","q":"密封钉焊接后效果不需要人工自检全检。","answer":1,"note":"原答案A疑为笔误（与第78题人工全检矛盾），已改为错误"},
+{"id":70,"type":"judge","q":"焊接首件无需确认焊接轨迹。","answer":1},
+{"id":71,"type":"judge","q":"焊接设备在无除尘功能时可以进行焊接作业。","answer":1},
+{"id":72,"type":"judge","q":"MES为离线状态时可以进行正常生产。","answer":1},
+{"id":73,"type":"judge","q":"密封钉焊接时除尘风需要打开。","answer":0},
+{"id":74,"type":"judge","q":"密封钉焊接时除尘风是保证焊印无焊渣残留。","answer":0},
+{"id":75,"type":"judge","q":"焊接首件不合格时不能进行生产。","answer":0,"note":"原答案B疑为笔误，已改为正确"},
+{"id":76,"type":"judge","q":"清洁保护盖板时可以使用DMC。","answer":0},
+{"id":77,"type":"fill","q":"烘烤到密封钉外观检验标准有______、______。","answer":"PP膜变色、极柱腐蚀"},
+{"id":78,"type":"fill","q":"密封钉人工全检外观______、______。","answer":"无氧化、无焊渣残留"},
+{"id":79,"type":"fill","q":"密封钉点检项目______、______。","answer":"二维码刻码不良、二维码刻偏"},
+{"id":80,"type":"fill","q":"密封钉焊接后的外观要求有______、______。","answer":"无爆点、无裂缝","note":"原答案疑似图3截图错位，按图3右侧答案整理"},
+{"id":81,"type":"single","q":"清洁前需要检查（ ）的状态。","options":["激光器","保护镜片","冷水机水温","焊头"],"answer":1,"note":"原题选项与答案不一致（答案：保护镜片），已补上正确选项"},
+{"id":82,"type":"single","q":"发生电气火灾时，下列做法正确的是（ ）。","options":["用水扑救","先切断电源再扑救"],"answer":1,"note":"原题选项疑似截图错乱（水/电），按原答案“电”整理为断电灭火"},
+{"id":83,"type":"single","q":"安全培训教育的目的是提高员工的素质，防患于未然，使员工努力做到（ ）。","options":["气","眼镜"],"answer":0,"pending":true,"note":"原题选项疑似截图错乱，答案待确认"},
+{"id":84,"type":"single","q":"员工在安全生产中的义务包含（ ）。","options":["自觉遵守安全规章制度的义务","自觉学习安全知识的义务"],"answer":0}
+,{"id":85,"type":"multi","q":"在调查处理工伤事故时，必须坚持“事故原因分析不清不放过”等原则，包括（ ）。","options":["安全防范措施未落实不放过","责任人和相关人员未受到教育不放过","责任人未追究责任不放过"],"answer":[0,1,2]},
+{"id":86,"type":"multi","q":"以下属于安全生产“四不伤害”原则内容的有（ ）。","options":["不伤害自己","不伤害他人","不被他人伤害","保护他人不被伤害"],"answer":[0,1,2,3],"note":"原答案仅A、B，疑为截图遗漏，已按标准补全"},
+{"id":87,"type":"fill","q":"根据分析，造成事故的“人为因素”主要是______和违反劳动纪律两方面。","answer":"违章操作","note":"原题为选择题但选项不匹配，已改为填空题"},
+{"id":88,"type":"judge","q":"员工有自觉报告危险源和不安全因素的义务。","answer":0,"note":"原题选项错乱，已改为判断题"},
+{"id":89,"type":"single","q":"安全培训教育的目的是（ ）。","options":["提高员工素质，熟悉安全基本常识","树立安全意识，防患于未然"],"answer":0,"note":"原题“提供/梳理”错别字已修正"},
+{"id":90,"type":"single","q":"进入工厂要穿着和佩戴（ ）。","options":["工服","深色裤子鞋子","工牌","劳保鞋"],"answer":0},
+{"id":91,"type":"multi","q":"禁止在更衣室内（ ）。","options":["逗留","躺卧","睡觉","吃东西"],"answer":[0,1,2],"note":"原答案仅A，结合题干三个空整理为A、B、C"},
+{"id":92,"type":"single","q":"在公司《风险应对措施管理程序》规定的风险严重程度评价准则中，若潜在风险发生，会导致的危害包括（ ）。","options":["法律法规要求","顾客要求","公司管理规定","生产停滞"],"answer":0,"pending":true,"note":"原题有两个空，答案待确认"},
+{"id":93,"type":"single","q":"本公司全体员工必须严格执行《质量手册》和其它质量管理体系文件的规定，并负有以下责任（ ）。","options":["积极参与质量管理体系的各项活动，在工作中贯彻质量方针，为实现公司质量目标持续改进而努力","以顾客为关注点，满足顾客要求，提升顾客满意，超越顾客期望","严格执行体系文件，防止一切与质量管理体系要求不一致的情况发生","发现质量管理体系的改进机会或问题，应及时通过规定渠道向公司提出"],"answer":0,"pending":true,"note":"选项均为员工责任，疑为多选，答案待确认"},
+{"id":94,"type":"multi","q":"检测电池性能的关键性能的三个基本标准是（ ）。","options":["电池容量","电池内阻","充电倍率","额定电压"],"answer":[0,1,3],"note":"原答案仅A，与题干“三个标准”不符，已修正为容量、内阻、额定电压"},
+{"id":95,"type":"single","q":"关于密封钉设备说法不正确的是（ ）。","options":["设备在正常运行状态下可以随意开门","可以正常屏蔽安全门","设备正常运行状态下可以拍急停","除尘机报警时密封钉可以正常开机"],"answer":1},
+{"id":96,"type":"multi","q":"二次氦检机开机前检查工作包括（ ）。","options":["检查气路气管、接头、阀门无漏气声音","开关完好，上电无异响、异味","开机前清除设备内部无关物品","检查设备外部操作及运转无阻挡，设备安全门、光栅功能完好"],"answer":[0,1,2,3],"note":"原答案仅A，按“包括”整理为全选"},
+{"id":97,"type":"single","q":"有关安全控制的描述，正确的是（ ）。","options":["严禁两人同时操作一台设备","关键参数的设定需要工程师或班组确认，不得随意更改","急停开关极少用到，平时可不用理会该开关","设备运行时，严禁将手伸入设备运动范围内"],"answer":3,"pending":true,"note":"原答案C明显错误（急停开关必须重视），A、B、D均为正确表述，建议核对"},
+{"id":98,"type":"single","q":"不属于违规操作的是（ ）。","options":["未悬挂停机指示牌，进入设备内部","按照规定穿戴各种防护用品","发现设备安全防护装置缺损，及时报备","按照操作规程操作设备"],"answer":1,"pending":true,"note":"原答案A疑误（A本身属违规操作），建议核对"},
+{"id":99,"type":"single","q":"密封钉焊设备日常点检重点项目是（ ）。","options":["离焦量","焊接速度","保护气体流量","顶盖焊设备的合格率"],"answer":0,"pending":true,"note":"原答案B疑误，离焦量属常见点检项，建议核对"},
+{"id":100,"type":"multi","q":"设备生产时应注意的事项是（ ）。","options":["为防止受伤、事故的发生，本设备请勿使用于可燃易爆、腐蚀性气体环境中，否则会引起爆炸","请勿在设备通电中拆卸、施工、接触电气接线端子及可能裸露的电气线材、管件","请勿将液体、可燃物、金属放置在电气柜内，否则会引起燃烧、爆炸、意外触电等","在维护、检修时，请关闭电源；每次作业完毕，请确认接地是否可靠"],"answer":[0,1,2,3],"note":"原答案仅A，四项均为注意事项，整理为全选"},
+{"id":101,"type":"multi","q":"焊接设备开机前准备包括（ ）。","options":["检查激光器冷水机通电是否可靠","检查机械手是否处于安全状态","检查保护接地是否可靠","检查接入压缩空气质量及气压是否正常"],"answer":[0,1,2,3],"note":"原答案仅A，四项均为开机前准备，整理为全选"},
+{"id":102,"type":"single","q":"密封钉焊设备开机顺序说法正确的是（ ）。","options":["先打开设备气源，然后开启激光冷水机、抽尘机","开启设备电源前，开启激光器","开启设备电源后，打开电脑及软件","电脑和软件打开后，直接启动设备生产"],"answer":0},
+{"id":103,"type":"single","q":"密封钉焊设备关机顺序说法正确的是（ ）。","options":["先关闭激光器和冷水机","在关闭设备电源前关闭监控软件和电脑","关闭设备电源后，关闭流水线电源","最后关闭气源"],"answer":0},
+{"id":104,"type":"multi","q":"二次氦检设备涉及到的气源有（ ）。","options":["氦气","氮气","压缩空气","氧气"],"answer":[0,1,2],"pending":true,"note":"原选项B/C重复，已修正；答案待确认"},
+{"id":105,"type":"multi","q":"密封钉焊接工序进行清洁作业时需要准备哪些清洁用品？","options":["酒精","无尘布","DMC","水"],"answer":[0,1,2],"note":"原答案仅A，按常用清洁用品整理"},
+{"id":106,"type":"multi","q":"密封钉焊接首件确认项目有（ ）。","options":["熔深","熔宽","电芯注液量","焊接外观"],"answer":[0,1,3],"note":"原答案C（电芯注液量）疑误，首件确认应含熔深、熔宽、焊接外观"},
+{"id":107,"type":"multi","q":"焊接夹具在哪些情况下需做清洁？","options":["每次开班","停机后","换型后","设备运行时"],"answer":[0,1,2],"pending":true},
+{"id":108,"type":"single","q":"密封钉焊接满焊后CCD拍照检查是用于检测什么的？","options":["爆点","铝壳划伤","焊缝不良","虚焊"],"answer":3},
+{"id":109,"type":"single","q":"密封钉焊接后目检是用于检测什么的？","options":["爆点","铝壳划伤","焊缝不良","虚焊"],"answer":2},
+{"id":110,"type":"single","q":"安全生产的“三不原则”是（ ）。","options":["不违章指挥","不违章作业","不违反劳动纪律","不违背个人初衷"],"answer":1,"pending":true,"note":"题面疑为“三违”或选项有误，答案待确认"},
+{"id":111,"type":"single","q":"想要避免“不会做”，下列表述不正确的是（ ）。","options":["不去做事","按标准作业书做","由别人代替做","自己想怎么做就怎么做"],"answer":0,"pending":true,"note":"A、C、D均属不正确表述，建议核对"},
+{"id":112,"type":"single","q":"员工质量意识提高是企业急待解决的课题，加强员工的产品质量意识，下列表述不正确的是（ ）。","options":["教会员工要改变工作环境","车间主管每天强调质量","大家要理解检验员的工作","车间主管每天强调生产"],"answer":3,"pending":true,"note":"原答案C疑误，D（每天强调生产）更符合“不正确”的题意"},
+{"id":113,"type":"single","q":"LFP50160118-100Ah：118是指电池的______。","options":["高度","宽度"],"answer":0},
+{"id":114,"type":"short","q":"LFP50160118-100Ah：100Ah是指电池的什么？","answer":"容量。"},
+{"id":115,"type":"short","q":"写出车间的异常升级的时间以及流程。","answer":"作业员立即反馈组长；5分钟未解决→反馈主管；15分钟未解决→反馈经理；30分钟未解决→反馈厂长；1小时未解决→反馈基地总经理。"},
+{"id":116,"type":"short","q":"公司EHS目标是什么？","answer":"零伤害、零污染、零财产损失。"},
+{"id":117,"type":"short","q":"公司EHS方针是什么？","answer":"以人为本，全员参与，持续改进，追求卓越，创领绿色能源行业新未来，安全、健康、绿色。"},
+{"id":118,"type":"short","q":"生产制造中对产品质量管控的“三不原则”是指？","answer":"不接受不良品、不制造不良品、不流出不良品。"},
+{"id":119,"type":"short","q":"生产过程中对安全的“三不原则”是指？","answer":"不伤害自己、不伤害别人、不被别人伤害。"},
+{"id":120,"type":"short","q":"异常反馈机制中，如果发生安全事件，多长时间内汇报？","answer":"30分钟。"},
+{"id":121,"type":"short","q":"多长时间汇报一次处理进度？","answer":"2小时。"},
+{"id":122,"type":"short","q":"6S中“整顿”的定义是什么？","answer":"将物品定置定位、摆放整齐、标识明确，便于取用。（原答案“要与不要，一留一弃”是“整理”的定义，已修正）"},
+{"id":123,"type":"short","q":"品质三不原则：","answer":"不接受不合格品、不制造不合格品、不流转不合格品。"},
+{"id":124,"type":"fill","q":"6S包括：整理、整顿、____、____、____、____。","answer":"清扫、清洁、素养、安全"},
+{"id":125,"type":"short","q":"三定5S中“三定”指？","answer":"定品、定量、定位。"},
+{"id":126,"type":"short","q":"公司的三级安全教育分为？","answer":"公司级、部门级、车间级。"},
+{"id":127,"type":"fill","q":"生产车间按照______原则配置离岗证？","answer":"一人一离岗证"},
+{"id":128,"type":"fill","q":"公司的更衣室分为______更衣室和______更衣室？","answer":"一次更衣室、二次更衣室"},
+{"id":129,"type":"fill","q":"6S指的是整理、____、____、清洁、素养、______。","answer":"整顿、清扫、安全"},
+{"id":130,"type":"short","q":"6S起源于哪里？","answer":"日本。"},
+{"id":131,"type":"short","q":"首件三检是指？","answer":"自检、互检、专检。"},
+{"id":132,"type":"short","q":"国家的安全生产方针是指？","answer":"安全第一、预防为主、综合治理。"},
+{"id":133,"type":"fill","q":"P1-P6级一线生产人员每日需打卡______次？","answer":"4次"},
+{"id":134,"type":"fill","q":"国家规定的安全色：______表示禁止，______表示警告，______表示指令，______表示提示。","answer":"红色、黄色、蓝色、绿色"},
+{"id":135,"type":"fill","q":"安全生产作业中的四不伤害原则是：不伤害自己、不伤害他人、______、保护他人不被伤害。","answer":"不被他人伤害"},
+{"id":136,"type":"fill","q":"安全生产中的“三违”是指违章操作、______、违反劳动纪律。","answer":"违章指挥"},
+{"id":137,"type":"fill","q":"每人每月申请补卡次数不能超过______次？","answer":"4次"},
+{"id":138,"type":"fill","q":"生产过程中质量管理的三不原则是：不接受不合格品、______、不传递不合格品。","answer":"不制造不合格品"},
+{"id":139,"type":"fill","q":"当外观不良电芯数量在100~200PCS时，如需转至下一工序，应经过______批准？","answer":"经理"},
+{"id":140,"type":"fill","q":"生产过程使用的所有计量器具必须有______标签，并在有效期内。","answer":"合格校准"},
+{"id":141,"type":"fill","q":"生产部电极、装配车间转序的产品，由____部填写详细的移交产品信息在标识上。","answer":"品质","pending":true,"note":"根据经验推测为品质部，请核对"},
+{"id":142,"type":"fill","q":"首件检测需____进行复核判定，确认合格后在首件表上签名确认。","answer":"检验员","pending":true,"note":"根据经验推测，请核对"},
+{"id":143,"type":"fill","q":"根据《变化点管理规定》，5M1E定义：人、机器、材料、方法、测量、____。","answer":"环境"},
+{"id":144,"type":"fill","q":"根据《质量奖惩管理规定》，____定义：公司内部职员不可触碰的底线行为。","answer":"质量红线","pending":true},
+{"id":145,"type":"fill","q":"设备上工艺参数需与（ ）保持一致。","answer":"CP及规格书","pending":true},
+{"id":146,"type":"fill","q":"以下不属检验的标准依据是____。","answer":"","pending":true,"note":"原题缺少选项，答案待补充"},
+{"id":147,"type":"fill","q":"质量缺陷的严重程度分为____。","answer":"轻微、严重、致命","pending":true},
+{"id":148,"type":"short","q":"首件检验需要确认哪些项目？","answer":"焊接轨迹、熔深、熔宽、焊接外观及各项工艺参数。","pending":true},
+{"id":149,"type":"fill","q":"特殊特性符号____。","answer":"◆安全特性、★关键特性","pending":true},
+{"id":150,"type":"fill","q":"根据《不合格控制程序》，质量缺陷严重等级分为____、____、____、致命。","answer":"轻微、一般、严重","pending":true},
+{"id":151,"type":"short","q":"以下判定为确认不合格品的有：","answer":"","pending":true,"note":"原题缺少选项和答案，待补充"},
+{"id":152,"type":"short","q":"生产前需要进行确认的项目有哪些？","answer":"设备参数与CP及规格书一致、首件确认合格、设备清洁到位、劳保穿戴规范。","pending":true},
+{"id":153,"type":"judge","q":"所有人员都可以随意更改设备参数。","answer":1},
+{"id":154,"type":"judge","q":"工艺参数临时发生变更时不需要做任何记录，直接变更后生产即可。","answer":1},
+{"id":155,"type":"judge","q":"WIP存放时间不管控。","answer":1},
+{"id":156,"type":"judge","q":"现场电池不同状态可以混放在一起。","answer":1},
+{"id":157,"type":"short","q":"注液针密封圈发软、夹具上杯口密封不严，会造成什么问题？","answer":"会导致电解液渗漏、注液量不准（多液或少液）。","pending":true},
+{"id":158,"type":"short","q":"电解液使用温度差异大，会造成什么问题？","answer":"注液量计量不准，影响电芯容量、内阻等性能。","pending":true},
+{"id":159,"type":"short","q":"注液泵泵芯电解液结晶堵塞，会造成什么问题？","answer":"注液量不足（少液）、注液异常，影响电芯性能。","pending":true},
+{"id":160,"type":"short","q":"出货规格书中需要管控哪些参数？","answer":"容量、内阻、电压（OCV）、厚度、外观等。","pending":true},
+{"id":161,"type":"short","q":"包膜工序蓝膜不良有哪些？","answer":"蓝膜褶皱、蓝膜气泡、蓝膜破损等。","pending":true},
+{"id":162,"type":"short","q":"哪些情况可能会造成电解液脏污？","answer":"容器或管路不清洁、物料本身污染、环境不洁、操作不规范等。","pending":true},
+{"id":163,"type":"short","q":"包膜剪“二字褶皱”可以通过调整哪些参数进行改善？","answer":"蓝膜辊轮间张力、切刀剪切深度等。","pending":true},
+{"id":164,"type":"short","q":"K值NG电芯需如何处理？","answer":"标识隔离并上报，按不合格品流程评审处理（返工或报废）。","pending":true},
+{"id":165,"type":"short","q":"密封钉焊接满焊功率偏高会导致什么异常？","answer":"飞溅（炸火）严重、焊缝不良、虚焊，严重时损伤电芯。","pending":true},
+{"id":166,"type":"short","q":"二次氦检工序电芯中的氦气来自哪个工序？","answer":"来自注液工序（一次注液时充入氦气）。","pending":true}
+,{"id":167,"type":"single","q":"以下属于定性问题的是？","options":["材料","方法","测量","环境"],"pending":true,"note":"原题选项与题干不匹配，答案待确认"},
+{"id":168,"type":"single","q":"以下属于定量问题的是？","options":["批量问题","质量红线","防错SOP","清洁SOP"],"pending":true,"note":"原题选项与题干不匹配，答案待确认"},
+{"id":169,"type":"single","q":"以下属于标准SOP的是？","options":["口头给的工艺标准","实物样品","规格书","以上都不对"],"answer":2,"pending":true},
+{"id":170,"type":"single","q":"属于规格书的是？","options":["轻微缺陷、严重缺陷、安全缺陷","无缺陷、轻微缺陷、严重缺陷","作业指导书","以上都对"],"answer":0,"pending":true},
+{"id":171,"type":"single","q":"以下属于作业指导书内容的是？","options":["轻微缺陷、严重缺陷、致命缺陷","严重缺陷、致命缺陷、全缺陷","以上都是","以上都不对"],"pending":true,"note":"选项与题干不匹配，答案待确认"},
+{"id":172,"type":"single","q":"对应产品质量审核的项目是？","options":["产品特性是否满足文件要求","设备参数是否符合文件要求","外观是否符合文件要求","以上都是"],"answer":3},
+{"id":173,"type":"single","q":"“◆”表示安全特性的含义是？","options":["特殊安全管控项","禁止让步接收","轻微缺陷","以上都不对"],"answer":0},
+{"id":174,"type":"single","q":"“★”表示关键特性的含义是？","options":["轻微缺陷","严重缺陷","一般缺陷","关键指标"],"answer":3},
+{"id":175,"type":"single","q":"以下哪种情况属于不合格品发现环节？","options":["制造过程中发现的不合格品","来料检验发现的不合格品","仓库存储过程中发现的不合格品","出货检验的不合格品"],"answer":0,"pending":true},
+{"id":176,"type":"single","q":"工艺文件与质量文件属于什么分类？","options":["制造工艺规范","质量控制标准","以上都是","以上都不对"],"answer":2},
+{"id":177,"type":"single","q":"哪项属于正确的项？","options":["正确","错误","暂不判定","以上都不对"],"pending":true,"note":"题目与选项均不完整，待补充"},
+{"id":178,"type":"single","q":"哪项属于错误的项？","options":["正确","错误","以上都是","以上都不对"],"pending":true,"note":"题目与选项均不完整，待补充"},
+{"id":179,"type":"single","q":"多液/少液属于什么缺陷？","options":["多液","少液","轻微","严重"],"answer":3,"pending":true},
+{"id":180,"type":"single","q":"保液量与容量属于什么参数？","options":["保液量","容量","OCV2电压","厚度"],"pending":true,"note":"选项与题干不匹配，答案待确认"},
+{"id":181,"type":"single","q":"关于电芯外观，以下哪项属于蓝膜不良？","options":["蓝膜褶皱","蓝膜气泡","蓝膜破损","以上都是"],"answer":3},
+{"id":182,"type":"single","q":"多液返工、夹具脏污属于什么处置？","options":["多液返工","夹具脏污","直接报废","直接返工"],"pending":true,"note":"选项与题干不匹配，答案待确认"},
+{"id":183,"type":"single","q":"蓝膜辊轮间张力、切刀剪切深度属于什么控制？","options":["人工判定","直接降级","机械调节","以上都不对"],"answer":2},
+{"id":184,"type":"single","q":"以下哪项属于密封焊接异常？","options":["无钉焊","翘钉","熔珠","有效熔深不合格"],"pending":true,"note":"四个选项均属焊接异常，疑为多选，答案待确认"},
+{"id":185,"type":"single","q":"以下哪项属于注液异常？","options":["未注液","阻值NG","一次注液","二次注液"],"answer":0},
+{"id":186,"type":"single","q":"电阻阻值异常属于哪种检验项目？","options":["注液数量","阻值NG","二次氦检","密封钉焊接"],"answer":1,"pending":true},
+{"id":187,"type":"single","q":"焊接异常属于哪种工艺环节？","options":["密封钉焊接","二次氦检","蓝膜包覆","组装"],"answer":0},
+{"id":188,"type":"short","q":"分容工序恒压时间的作用是什么？","answer":"保证电芯充分充电、极化完全，使容量发挥充分、测试结果稳定。","pending":true},
+{"id":189,"type":"short","q":"哪些因素会影响K值测试数值？","answer":"环境温度、测试时间、电芯状态（电压平台）、测试设备精度、接触电阻等。","pending":true},
+{"id":190,"type":"short","q":"尺寸工位有残胶会导致什么异常？","answer":"尺寸测量不准、电芯外观不良、影响后续工序装配。","pending":true},
+{"id":191,"type":"short","q":"未化成的电芯流转至分容可能会导致什么后果？","answer":"电芯未充分化成，容量和内阻测试不准确，导致误判或不良品流出。","pending":true},
+{"id":192,"type":"short","q":"烘烤水分不合格会导致什么异常？","answer":"电芯内部水分超标，可能导致胀气、容量衰减、循环寿命下降甚至安全风险。","pending":true,"note":"原题编号误为195，已还原为192"},
+{"id":193,"type":"fill","q":"密封钉焊接机冷水机显示“液位不足”报警，原因是（ ）。","answer":"冷却液（冷却水）不足","pending":true},
+{"id":194,"type":"fill","q":"密封钉焊接机运行时，若密封钉无法自动上钉，优先排查的机构是（ ）。","answer":"送钉机构（振动盘）"},
+{"id":225,"type":"judge","q":"密封钉焊接机的焊接功率越大，焊接效果越好。","answer":1,"note":"原题编号与192重复，已改为225"},
+{"id":196,"type":"judge","q":"激光密封钉焊接机的保护镜片污染会影响焊接效果。","answer":0},
+{"id":197,"type":"fill","q":"密封钉焊接机日常维护时，需定期清理焊接头表面的（ ），避免影响焊接质量。","answer":"焊渣（飞溅）","pending":true},
+{"id":198,"type":"fill","q":"密封钉焊接机的（ ）工位，用于检测焊接后密封钉的焊接质量，如是否虚焊、爆点等。","answer":"视觉检测（CCD检测）","pending":true},
+{"id":199,"type":"fill","q":"密封钉焊接机的冷却系统通常采用（ ）的冷却方式。","answer":"水冷（循环水冷）"},
+{"id":200,"type":"short","q":"密封钉焊接机焊接质量不佳的可能原因有（ ）。","answer":"焊接参数设置不当、保护镜片污染、夹具定位不准、保护气流量不足、焊接头磨损等。","pending":true},
+{"id":201,"type":"multi","q":"密封钉焊接机开机前的检查项目包括（ ）。","options":["焊接头磨损","焊接参数设置不当","焊接头清洁度","焊接参数设置"],"answer":[2,3],"pending":true},
+{"id":202,"type":"multi","q":"密封钉焊接机安全操作规范中要求操作人员必须佩戴的防护用品包括（ ）。","options":["防护眼镜","耐高温手套","防尘口罩","无尘服"],"answer":[0,2,3],"pending":true},
+{"id":203,"type":"multi","q":"激光密封钉焊接机保护镜片的作用包括（ ）。","options":["防止焊接烟尘污染聚焦镜片","减少激光能量损耗","保护操作人员免受激光辐射","维持激光束稳定性"],"answer":[0,3],"pending":true},
+{"id":204,"type":"multi","q":"密封钉焊接机焊接后需要进行的质量检测项目包括（ ）。","options":["焊接处外观检查（无虚焊、漏焊）","密封钉牢固度检测","电池气密性检测","焊接温度检测"],"answer":[0,1,2],"pending":true},
+{"id":205,"type":"single","q":"密封钉焊接机的核心功能是对电池的哪个部位进行焊接密封？","options":["电池外壳","电极极耳","注液孔密封钉","电池保护板"],"answer":2,"note":"原标注图4答案D与题意不符，已按题意修正为C"},
+{"id":206,"type":"single","q":"激光式密封钉焊接机中，用于控制激光输出部件是（ ）。","options":["出光旋钮","温度传感器","光电开关","紧急停止按钮"],"answer":0,"pending":true},
+{"id":207,"type":"single","q":"下列哪种传感器用于检测电池是否准确放置在焊接工位？","options":["光电传感器","湿度传感器","声音传感器","位移传感器"],"answer":0,"note":"原标注图4答案B（湿度传感器）与题意不符，已修正"},
+{"id":208,"type":"single","q":"激光密封钉焊接机中，负责将激光发生器产生的光束传导至焊接头的核心光学部件是（ ）。","options":["扩束镜","振镜","保护镜片","光纤"],"answer":3,"pending":true,"note":"原标注图4答案B（振镜）与题意不符，光纤为光束传导部件"},
+{"id":209,"type":"single","q":"焊接保护气气压或流量不足，最可能直接导致（ ）。","options":["焊接速度变慢","焊缝氧化、发黑或产生气孔","激光器功率下降","视觉定位不准"],"answer":1},
+{"id":210,"type":"single","q":"设备点检中发现冷水机报警“水温过高”，除冷却水本身问题外，最应同步检查（ ）。","options":["振镜扫描速度","激光输出头的冷却水路是否堵塞或水泵不足","保护气过滤器","设备接地线"],"answer":1},
+{"id":211,"type":"single","q":"密封钉焊接后，检测工位（如视觉检测）主要依据以下哪项来初步判断“爆点”或“凹陷”？","options":["焊缝的颜色","焊缝区域是否存在异常的凸起、凹陷","焊接声音的大小","密封钉的初始位置"],"answer":1},
+{"id":215,"type":"fill","q":"激光焊接机的保护镜片必须定期清洁或更换，镜片表面的污染物会吸收激光能量导致________或焊接能量不稳定。","answer":"镜片烧损","pending":true},
+{"id":216,"type":"judge","q":"上钉机构的振动盘可以添加任何类型的润滑油来保持顺畅运行。","answer":1},
+{"id":217,"type":"fill","q":"进行激光光路校准或更换光学部件后，必须使用能量计或专用治具重新测试并校准________和能量，才能投入生产。","answer":"焦点位置","pending":true},
+{"id":218,"type":"fill","q":"密封钉焊接机日常开机前，必须检查________液位与温度、________气压，以及烟尘净化系统是否正常启动。","answer":"冷水机、保护气（氮气）","pending":true},
+{"id":219,"type":"fill","q":"激光焊接机的周期性维护（如月度）包括清理________内部与送钉导轨的粉尘，并为运动机构添加专用润滑脂。","answer":"焊接机","pending":true},
+{"id":220,"type":"fill","q":"若焊缝连续出现“炸火”（飞溅严重），在排除程序问题后，应重点检查密封钉与焊接口的________是否良好，以及________焦点位置是否偏离。","answer":"配合间隙、激光","pending":true},
+{"id":221,"type":"multi","q":"密封钉焊接机操作员的日常设备点检职责应包括（ ）。","options":["检查并清洁焊接头保护镜片","确认冷却水水温、水压（流量）在工艺范围内","检查保护气压力表示数及气路有无泄漏","使用专用软件调整激光器核心功率参数"],"answer":[0,1,2],"note":"参数调整属工程师职责，不选D"},
+{"id":222,"type":"multi","q":"当设备出现以下哪些情况时，必须立即停机并上报，禁止强行运行或简单复位？","options":["激光器外部光路可见明显漏光","焊接过程中持续产生大量异常飞溅并伴有异响","安全联锁装置（如防护光栅、门开关）失效","冷水机频繁报警，水温无法稳定"],"answer":[0,1,2,3]},
+{"id":223,"type":"multi","q":"关于激光焊接设备的安全与工艺纪律，以下描述正确的是（ ）。","options":["设备运行时，严禁裸眼直视激光出光部位或焊缝，必须佩戴专用防护眼镜","焊接产生的烟尘含有害物质，必须确保烟尘净化系统全程有效运行","维护光学部件时，需佩戴干净的手套，防止指纹污染镜片","为节省气体，可以在测试焊接时关闭保护气"],"answer":[0,1,2]},
+{"id":224,"type":"multi","q":"可能导致密封钉焊接后“漏焊”或“虚焊”的设备相关原因有（ ）。","options":["激光能量实际输出值低于程序设定值（如激光器衰减、校准偏差）","焊接头（焊嘴）磨损导致保护气气流紊乱，影响熔池稳定","夹具定位精度下降，导致密封钉与壳体间隙过大","操作员未及时清理焊渣"],"answer":[0,1,2,3]}
+]
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: linear-gradient(165deg, #fff0f5 0%, #fdf2ff 45%, #eef7ff 100%);
+    min-height: 100vh;
+    color: #4a3a45;
+    padding-bottom: 40px;
+  }
+  .app-header {
+    text-align: center;
+    padding: 34px 16px 18px;
+  }
+  .logo { font-size: 46px; }
+  .app-header h1 {
+    font-size: 30px;
+    background: linear-gradient(90deg, #ff6b9d, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 6px 0 6px;
+  }
+  .greet { color: #9b8aa0; font-size: 15px; }
+  .tabbar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 14px 18px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: none;
+    background: #fff;
+    color: #a08498;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(255, 107, 157, 0.12);
+    transition: all .2s;
+  }
+  .tab-btn.on {
+    background: linear-gradient(90deg, #ff6b9d, #a78bfa);
+    color: #fff;
+  }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 14px; }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(255, 107, 157, 0.14);
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .view[hidden] { display: none; }
+  h2 { font-size: 20px; color: #ff5f93; margin-bottom: 16px; }
+  h3 { font-size: 18px; color: #ff5f93; margin-bottom: 12px; }
+  .form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #f3e3ee;
+  }
+  .form-row label { color: #7d6a78; font-weight: 600; }
+  select {
+    border: 2px solid #ffd6e4;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: #5a4752;
+    background: #fffafb;
+    outline: none;
+  }
+  .check-line { cursor: pointer; }
+  .check-line input { margin-right: 8px; accent-color: #ff6b9d; }
+  .btn {
+    display: inline-block;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    color: #8a6a7c;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary {
+    background: linear-gradient(90deg, #ff6b9d, #a78bfa);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(255, 107, 157, 0.35);
+  }
+  .btn.ghost { background: transparent; box-shadow: none; color: #b08da0; }
+  .btn.small { padding: 8px 16px; font-size: 14px; }
+  .btn.big { width: 100%; margin-top: 18px; font-size: 18px; padding: 15px; }
+  .stats-line { margin-top: 16px; font-size: 13px; color: #a08a97; text-align: center; }
+  .stats-line b { color: #ff5f93; }
+
+  /* 做题 */
+  .quiz-top { position: relative; }
+  .quiz-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  #quizPos { font-weight: 700; color: #5a4752; }
+  .badge {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    background: #b8a3c4;
+  }
+  .badge.single { background: #ff8fb2; }
+  .badge.multi { background: #a78bfa; }
+  .badge.judge { background: #5cc8b4; }
+  .badge.fill { background: #6db7f5; }
+  .badge.short { background: #f5b06d; }
+  .badge.warn { background: #ffb84d; }
+  .progress { height: 10px; background: #f6e8f2; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  #progressBar { height: 100%; width: 0; background: linear-gradient(90deg, #ff6b9d, #a78bfa); border-radius: 999px; transition: width .3s; }
+  #btnSubmit { position: absolute; top: 18px; right: 18px; }
+  .q-text { font-size: 17px; line-height: 1.75; margin-bottom: 18px; color: #4a3a45; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 2px solid #f3e3ee;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all .15s;
+    background: #fffafb;
+  }
+  .opt:hover { border-color: #ffb7d0; }
+  .opt:has(input:checked) { border-color: #ff6b9d; background: #fff0f5; }
+  .opt input { margin-top: 3px; accent-color: #ff6b9d; }
+  .hint { font-size: 12px; color: #b08da0; margin-bottom: 4px; }
+  .judge-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .judge-btn {
+    flex: 1;
+    min-width: 140px;
+    border: 2px solid #f3e3ee;
+    background: #fffafb;
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #7d6a78;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .judge-btn.on { border-color: #ff6b9d; background: #fff0f5; color: #ff5f93; }
+  .fill-row { display: flex; flex-direction: column; gap: 10px; }
+  .fill-input {
+    border: 2px solid #ffd6e4;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+    outline: none;
+    background: #fffafb;
+  }
+  .fill-input:focus { border-color: #ff6b9d; }
+  .short-area {
+    width: 100%;
+    border: 2px solid #ffd6e4;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.6;
+    outline: none;
+    background: #fffafb;
+    resize: vertical;
+  }
+  .short-area:focus { border-color: #ff6b9d; }
+  .quiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  .quiz-nav .btn { min-width: 130px; }
+  .quiz-nav .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  /* 结果 */
+  .result-card { text-align: center; }
+  .ring-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+  .ring {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: conic-gradient(#ff6b9d var(--p, 0%), #f6e8f2 0);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring-in {
+    width: 128px; height: 128px; border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: #ff5f93;
+  }
+  .encourage { font-size: 18px; font-weight: 700; color: #a05f8a; margin-bottom: 14px; }
+  .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { font-size: 13px; padding: 6px 14px; border-radius: 999px; background: #fff0f5; color: #a05f8a; }
+  .chip.ok { background: #e7f9f0; color: #2fa06b; }
+  .chip.bad { background: #ffecec; color: #d95757; }
+  .chip.gray { background: #f2f2f5; color: #888; }
+  .chip.warn { background: #fff4dc; color: #c08a1e; }
+  .save-tip { font-size: 12px; color: #a08a97; margin-bottom: 16px; }
+  .result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .review-item {
+    border-left: 5px solid #e8e8ec;
+    background: #fbfbfd;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.ok { border-left-color: #3fc184; background: #f4fcf8; }
+  .review-item.bad { border-left-color: #f0726f; background: #fff6f5; }
+  .review-item.pending { border-left-color: #ffb84d; background: #fffbf2; }
+  .review-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .review-num { font-size: 13px; color: #a08a97; }
+  .verdict { margin-left: auto; font-size: 13px; font-weight: 700; }
+  .verdict.ok { color: #2fa06b; }
+  .verdict.bad { color: #d95757; }
+  .verdict.pending { color: #c08a1e; }
+  .review-q { font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
+  .review-row { font-size: 14px; line-height: 1.7; color: #6a5563; }
+  .lbl { color: #a08a97; }
+  .correct-ans { color: #2fa06b; font-weight: 700; }
+  .review-note { font-size: 12px; color: #b08da0; margin-top: 6px; }
+  .judge-self { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .jbtn { border: 2px solid #f3e3ee; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: #8a6a7c; }
+  .jbtn.on.ok { border-color: #3fc184; background: #e7f9f0; color: #2fa06b; }
+  .jbtn.on.bad { border-color: #f0726f; background: #ffecec; color: #d95757; }
+
+  /* 成绩与错题 */
+  .score-summary { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .s-card { flex: 1; min-width: 110px; background: #fff0f5; border-radius: 14px; padding: 14px; text-align: center; }
+  .s-card b { display: block; font-size: 24px; color: #ff5f93; }
+  .s-card span { font-size: 12px; color: #a08a97; }
+  .score-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px dashed #f3e3ee; font-size: 13px; color: #6a5563; flex-wrap: wrap;
+  }
+  .score-row:last-child { border-bottom: none; }
+  .s-idx { font-weight: 700; color: #ff5f93; }
+  .s-rate { font-weight: 800; color: #2fa06b; }
+  .empty { text-align: center; color: #b08da0; padding: 20px 0; }
+  .wrong-head { display: flex; justify-content: space-between; align-items: center; }
+  #btnWrongQuiz { width: 100%; margin-bottom: 16px; }
+
+  footer { text-align: center; font-size: 12px; color: #b8a3c4; padding: 16px; }
+  #toast {
+    position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%) translateY(20px);
+    background: rgba(74, 58, 69, .92); color: #fff; padding: 10px 22px; border-radius: 999px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 99;
+    max-width: 88%; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 520px) {
+    .app-header h1 { font-size: 24px; }
+    .q-text { font-size: 16px; }
+    #btnSubmit { position: static; margin-bottom: 12px; }
+    .quiz-top { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="logo">🌸</div>
+  <h1>黄小英 专属题库</h1>
+  <p class="greet">小英，加油！每做对一题，都离满分更近一步 💖</p>
+</header>
+<nav class="tabbar">
+  <button class="tab-btn on" data-view="home">📝 开始做题</button>
+  <button class="tab-btn" data-view="scores">🏆 成绩记录</button>
+  <button class="tab-btn" data-view="wrong">📕 错题本</button>
+</nav>
+<main class="container">
+  <section id="view-home" class="view card">
+    <h2>🎀 出题设置</h2>
+    <div class="form-row"><label>题型</label>
+      <select id="setupType">
+        <option value="all">全部题型</option>
+        <option value="single">单选题</option>
+        <option value="multi">多选题</option>
+        <option value="judge">判断题</option>
+        <option value="fill">填空题</option>
+        <option value="short">简答题</option>
+      </select>
+    </div>
+    <div class="form-row"><label>出题方式</label>
+      <select id="setupOrder">
+        <option value="order">顺序出题</option>
+        <option value="random">随机出题</option>
+      </select>
+    </div>
+    <div class="form-row"><label>题量</label>
+      <select id="setupCount">
+        <option value="all">全部题目</option>
+        <option value="10">10 题</option>
+        <option value="20">20 题</option>
+        <option value="30">30 题</option>
+        <option value="50">50 题</option>
+      </select>
+    </div>
+    <div class="form-row"><label class="check-line"><input type="checkbox" id="setupPending"> 包含“答案待确认”的题目（不计分）</label></div>
+    <button class="btn primary big" id="btnStart">开始做题 💪</button>
+    <p class="stats-line" id="homeStats"></p>
+  </section>
+
+  <section id="view-quiz" class="view" hidden>
+    <div class="card quiz-top">
+      <div class="quiz-meta">
+        <span id="quizPos">第 1 / 10 题</span>
+        <span id="quizType" class="badge">单选题</span>
+        <span id="quizPending" class="badge warn" hidden>答案待确认</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <button class="btn ghost small" id="btnSubmit">交卷 ✅</button>
+    </div>
+    <div class="card qcard">
+      <p class="q-text" id="quizQ"></p>
+      <div id="quizOpts"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn ghost" id="btnPrev">◀ 上一题</button>
+      <button class="btn primary" id="btnNext">下一题 ▶</button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view" hidden>
+    <div class="card result-card">
+      <div class="ring-wrap"><div class="ring" id="ring"><div class="ring-in"><span id="ringNum">0%</span></div></div></div>
+      <p class="encourage" id="encourage"></p>
+      <div class="chips" id="resultChips"></div>
+      <p class="save-tip">✅ 本次成绩已自动保存到「成绩记录」</p>
+      <div class="result-actions">
+        <button class="btn primary" id="btnRetryWrong">重做错题 💪</button>
+        <button class="btn" id="btnAgain">再练一次 🔁</button>
+        <button class="btn ghost" id="btnHome">返回首页 🏠</button>
+      </div>
+    </div>
+    <div class="card review-card"><h3>📖 逐题回顾</h3><div id="reviewList"></div></div>
+  </section>
+
+  <section id="view-scores" class="view" hidden>
+    <div class="card">
+      <h3>🏆 成绩统计</h3>
+      <div class="score-summary" id="scoreSummary"></div>
+      <div id="scoreList"></div>
+      <button class="btn ghost small" id="btnClearScores">🗑 清空成绩记录</button>
+    </div>
+  </section>
+
+  <section id="view-wrong" class="view" hidden>
+    <div class="card">
+      <div class="wrong-head"><h3>📕 错题本</h3><button class="btn ghost small" id="btnClearWrong">🗑 清空错题本</button></div>
+      <button class="btn primary" id="btnWrongQuiz">重练错题 💪</button>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+</main>
+<footer>小英专属题库 · 题库数据可在同目录「题库数据.js」中修改，刷新页面即可生效 🌸</footer>
+<div id="toast"></div>
+<script>/* 黄小英专属题库 - 应用逻辑 */
+(function () {
+  "use strict";
+
+  var BANK = window.QUESTION_BANK || [];
+  var TYPE_LABELS = { single: "单选题", multi: "多选题", judge: "判断题", fill: "填空题", short: "简答题" };
+  var JUDGE_OPTIONS = ["正确", "错误"];
+  var LETTERS = "ABCDEFGH";
+  var SCORES_KEY = "hxy_quiz_scores_v1";
+  var WRONG_KEY = "hxy_quiz_wrong_v1";
+
+  var state = {
+    questions: [],
+    answers: [],
+    judged: {},
+    current: 0,
+    settings: {},
+    wrongIds: [],
+    entryTime: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\s\u3000℃，。、；：（）()【】\[\]？?！!～~—－\-＝=]/g, "")
+      .replace(/[０-９ａ-ｚ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+  }
+  function partsOf(q) {
+    var a = String(q.answer || "");
+    return a ? a.split(/[、；;，,]/) : [];
+  }
+  function blanksOf(q) {
+    if (partsOf(q).length > 1) return partsOf(q).length;
+    var m = (q.q || "").match(/_{2,}/g);
+    if (m) return m.length;
+    return 1;
+  }
+  function fillOk(q, vals) {
+    var parts = partsOf(q);
+    if (!parts.length) return null;
+    for (var i = 0; i < parts.length; i++) {
+      var u = norm(vals && vals[i]);
+      var p = norm(parts[i]);
+      if (!u || !(p.indexOf(u) >= 0 || u.indexOf(p) >= 0)) return false;
+    }
+    return true;
+  }
+  function multiOk(q, sel) {
+    if (!Array.isArray(q.answer)) return null;
+    return q.answer.slice().sort().join(",") === (sel || []).slice().sort().join(",");
+  }
+  function isCorrect(q, ans, judged) {
+    if (q.pending) return null;
+    if (q.type === "single" || q.type === "judge") {
+      return ans !== undefined && ans !== null && ans === q.answer;
+    }
+    if (q.type === "multi") {
+      return Array.isArray(ans) && ans.length > 0 && multiOk(q, ans);
+    }
+    if (q.type === "fill") {
+      return fillOk(q, ans) === true;
+    }
+    if (q.type === "short") {
+      return judged === true;
+    }
+    return false;
+  }
+  function optsOf(q) { return q.type === "judge" ? JUDGE_OPTIONS : (q.options || []); }
+  function userAnswerText(q, ans) {
+    if (ans === undefined || ans === null || ans === "") return "";
+    if (q.type === "single" || q.type === "judge") return optsOf(q)[ans] || "";
+    if (q.type === "multi") return ans.map(function (i) { return optsOf(q)[i]; }).join("、");
+    if (q.type === "fill") return (ans || []).join("、");
+    return String(ans);
+  }
+  function correctText(q) {
+    if (q.pending) return "答案待确认";
+    if (q.type === "fill" || q.type === "short") return q.answer || "待补充";
+    if (q.type === "multi") return q.answer.map(function (i) { return optsOf(q)[i]; }).join("、");
+    return optsOf(q)[q.answer];
+  }
+  function load(key, d) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { toast("浏览器存储不可用，成绩可能无法保存"); }
+  }
+  function fmtTime(iso) {
+    try {
+      var d = new Date(iso);
+      function p(n) { return (n < 10 ? "0" : "") + n; }
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    } catch (e) { return iso; }
+  }
+  function encourage(rate) {
+    if (rate === 100) return "满分！小英你太厉害了，为你骄傲！🏆🎉";
+    if (rate >= 90) return "非常棒，小英！接近满分，继续保持！🌟";
+    if (rate >= 80) return "很优秀，小英！离满分只差一点点了，继续加油！💖";
+    if (rate >= 70) return "不错哦，小英！看看错题巩固一下，下次更高！😊";
+    if (rate >= 60) return "及格啦！小英再复习一遍错题，一定能更好！💪";
+    return "没关系，小英！错题是最好的老师，重做一遍错题吧，你一定可以的！❤️";
+  }
+
+  function showView(name) {
+    ["home", "quiz", "result", "scores", "wrong"].forEach(function (v) {
+      $("view-" + v).hidden = (v !== name);
+    });
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.view === name);
+    });
+    window.scrollTo(0, 0);
+    if (name === "scores") renderScores();
+    if (name === "wrong") renderWrong();
+  }
+
+  function renderHomeStats() {
+    var n = BANK.length;
+    var p = BANK.filter(function (q) { return q.pending; }).length;
+    var c = { single: 0, multi: 0, judge: 0, fill: 0, short: 0 };
+    BANK.forEach(function (q) { c[q.type] = (c[q.type] || 0) + 1; });
+    $("homeStats").innerHTML = "题库共 <b>" + n + "</b> 题（含答案待确认 " + p + " 题）· 单选 " + c.single + " · 多选 " + c.multi + " · 判断 " + c.judge + " · 填空 " + c.fill + " · 简答 " + c.short;
+  }
+
+  function startQuiz(pool, label) {
+    if (!pool || !pool.length) { toast("没有符合条件的题目，试试包含待确认题或换个题型"); return; }
+    state.questions = pool;
+    state.answers = pool.map(function () { return null; });
+    state.judged = {};
+    state.current = 0;
+    state.wrongIds = [];
+    state.entryTime = null;
+    state.settings.label = label || "练习";
+    renderQuiz();
+  }
+
+  function buildPool() {
+    var t = $("setupType").value;
+    var pool = BANK.slice();
+    if (t !== "all") pool = pool.filter(function (q) { return q.type === t; });
+    if (!$("setupPending").checked) pool = pool.filter(function (q) { return !q.pending; });
+    if ($("setupOrder").value === "random") pool = shuffle(pool);
+    var c = $("setupCount").value;
+    if (c !== "all") pool = pool.slice(0, parseInt(c, 10));
+    return pool;
+  }
+
+  function renderQuiz() {
+    showView("quiz");
+    var qs = state.questions;
+    var i = state.current;
+    var q = qs[i];
+    $("quizPos").textContent = "第 " + (i + 1) + " / " + qs.length + " 题";
+    $("quizType").textContent = TYPE_LABELS[q.type] || q.type;
+    $("quizType").className = "badge " + q.type;
+    $("quizPending").hidden = !q.pending;
+    $("progressBar").style.width = ((i + 1) / qs.length * 100) + "%";
+    $("quizQ").textContent = (q.id + ". ") + q.q;
+    var prev = state.answers[i];
+    $("quizOpts").innerHTML = optionMarkup(q, prev);
+    bindOptionEvents(q, i);
+    $("btnPrev").disabled = (i === 0);
+    $("btnNext").textContent = (i === qs.length - 1) ? "交卷 ✅" : "下一题 ▶";
+  }
+
+  function optionMarkup(q, prev) {
+    if (q.type === "judge") {
+      return '<div class="judge-row">' + JUDGE_OPTIONS.map(function (o, k) {
+        return '<button type="button" class="judge-btn' + (prev === k ? " on" : "") + '" data-i="' + k + '">' + o + "</button>";
+      }).join("") + "</div>";
+    }
+    if (q.type === "single") {
+      return '<div class="opts">' + optsOf(q).map(function (o, k) {
+        return '<label class="opt"><input type="radio" name="opt" value="' + k + '"' + (prev === k ? " checked" : "") + "><span>" + LETTERS.charAt(k) + ". " + o + "</span></label>";
+      }).join("") + "</div>";
+    }
+    if (q.type === "multi") {
+      var sel = prev || [];
+      return '<div class="opts"><p class="hint">本题为多选题，可勾选多个选项</p>' + optsOf(q).map(function (o, k) {
+        return '<label class="opt"><input type="checkbox" value="' + k + '"' + (sel.indexOf(k) >= 0 ? " checked" : "") + "><span>" + LETTERS.charAt(k) + ". " + o + "</span></label>";
+      }).join("") + "</div>";
+    }
+    if (q.type === "fill") {
+      var n = blanksOf(q), h = "";
+      var vals = prev || [];
+      for (var k = 0; k < n; k++) {
+        h += '<input type="text" class="fill-input" data-b="' + k + '" placeholder="填空 ' + (k + 1) + '" value="' + esc(vals[k] || "") + '">';
+      }
+      return '<div class="fill-row">' + h + "</div>";
+    }
+    if (q.type === "short") {
+      return '<textarea class="short-area" rows="4" placeholder="请输入你的回答…（交卷后请自评对错）">' + esc(prev || "") + "</textarea>";
+    }
+    return "";
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function bindOptionEvents(q, i) {
+    var box = $("quizOpts");
+    box.onchange = box.oninput = function (e) {
+      var t = e.target;
+      if (!t || !t.classList) return;
+      if (t.type === "radio") { state.answers[i] = parseInt(t.value, 10); }
+      else if (t.type === "checkbox") {
+        var arr = state.answers[i] || [];
+        var v = parseInt(t.value, 10);
+        var idx = arr.indexOf(v);
+        if (idx >= 0) arr.splice(idx, 1); else arr.push(v);
+        state.answers[i] = arr;
+      }
+      else if (t.classList.contains("fill-input")) {
+        var vals = state.answers[i] || [];
+        vals[parseInt(t.dataset.b, 10)] = t.value;
+        state.answers[i] = vals;
+      }
+      else if (t.classList.contains("short-area")) {
+        state.answers[i] = t.value;
+      }
+    };
+    if (q.type === "judge") {
+      box.onclick = function (e) {
+        var b = e.target.closest ? e.target.closest(".judge-btn") : null;
+        if (!b) return;
+        state.answers[i] = parseInt(b.dataset.i, 10);
+        box.querySelectorAll(".judge-btn").forEach(function (x) { x.classList.toggle("on", x === b); });
+      };
+    }
+  }
+
+  function submitQuiz() {
+    var res = computeResult();
+    saveEntry(res);
+    renderResult(res);
+  }
+
+  function computeResult() {
+    var correct = 0, wrong = 0, unanswered = 0, pending = 0, scoreable = 0, wrongIds = [];
+    state.questions.forEach(function (q, i) {
+      var a = state.answers[i];
+      var res = isCorrect(q, a, state.judged[q.id]);
+      if (q.pending) { pending++; return; }
+      scoreable++;
+      if (res === true) { correct++; }
+      else {
+        wrong++;
+        if (a === null || a === undefined || a === "" || (Array.isArray(a) && !a.length)) unanswered++;
+        wrongIds.push(q.id);
+      }
+    });
+    var rate = scoreable ? Math.round(correct / scoreable * 100) : 0;
+    return { correct: correct, wrong: wrong, unanswered: unanswered, pending: pending, scoreable: scoreable, rate: rate, wrongIds: wrongIds };
+  }
+
+  function saveEntry(res) {
+    var list = load(SCORES_KEY, []);
+    var entry = {
+      t: new Date().toISOString(),
+      label: state.settings.label || "练习",
+      total: state.questions.length,
+      correct: res.correct,
+      scoreable: res.scoreable,
+      rate: res.rate
+    };
+    if (state.entryTime) {
+      for (var i = list.length - 1; i >= 0; i--) {
+        if (list[i].t === state.entryTime) { list[i] = entry; break; }
+      }
+    } else {
+      list.push(entry);
+    }
+    state.entryTime = entry.t;
+    save(SCORES_KEY, list);
+    if (res.wrongIds.length) {
+      var wb = load(WRONG_KEY, []);
+      res.wrongIds.forEach(function (id) { if (wb.indexOf(id) < 0) wb.push(id); });
+      if (wb.length > 300) wb = wb.slice(wb.length - 300);
+      save(WRONG_KEY, wb);
+    }
+  }
+
+  function renderResult(res) {
+    showView("result");
+    $("ring").style.setProperty("--p", res.rate + "%");
+    $("ringNum").textContent = res.rate + "%";
+    $("encourage").textContent = encourage(res.rate);
+    $("resultChips").innerHTML =
+      '<span class="chip ok">答对 ' + res.correct + '</span>' +
+      '<span class="chip bad">答错 ' + res.wrong + '</span>' +
+      '<span class="chip gray">未作答 ' + res.unanswered + '</span>' +
+      (res.pending ? '<span class="chip warn">待确认 ' + res.pending + '</span>' : "");
+    $("btnRetryWrong").style.display = res.wrongIds.length ? "" : "none";
+    var list = state.questions.map(function (q, i) {
+      return { q: q, i: i, res: isCorrect(q, state.answers[i], state.judged[q.id]), ans: state.answers[i] };
+    });
+    $("reviewList").innerHTML = list.map(function (it) { return reviewItem(it); }).join("");
+    bindJudgeEvents();
+  }
+
+  function verdictClass(res, q) {
+    if (q.pending) return "pending";
+    if (res === null) return "pending";
+    if (res === true) return "ok";
+    return "bad";
+  }
+  function verdictText(res, q) {
+    if (q.pending) return "待确认";
+    if (res === true) return "✓ 正确";
+    return "✗ 错误";
+  }
+
+  function reviewItem(it) {
+    var q = it.q, ans = it.ans, res = it.res;
+    var vc = verdictClass(res, q), vt = verdictText(res, q);
+    var ua = userAnswerText(q, ans);
+    var html = '<div class="review-item ' + vc + '">';
+    html += '<div class="review-head"><span class="badge ' + q.type + '">' + (TYPE_LABELS[q.type] || q.type) + '</span><span class="review-num">第 ' + q.id + ' 题</span><span class="verdict ' + vc + '">' + vt + "</span></div>";
+    html += '<p class="review-q">' + esc(q.q) + "</p>";
+    if (q.pending) {
+      html += '<p class="review-note">⚠️ 本题答案待确认（老师可在“题库数据.js”中补充答案）</p>';
+    } else if (q.type === "short") {
+      html += '<p class="review-row"><span class="lbl">你的回答：</span>' + esc(ua || "（未作答）") + "</p>";
+      html += '<p class="review-row"><span class="lbl">参考答案：</span>' + esc(q.answer || "待补充") + "</p>";
+      var judged = state.judged[q.id];
+      html += '<div class="judge-self" data-id="' + q.id + '">' +
+        '<button type="button" class="jbtn ok' + (judged === true ? " on" : "") + '" data-v="1">这题我答对了 👍</button>' +
+        '<button type="button" class="jbtn bad' + (judged === false ? " on" : "") + '" data-v="0">这题我答错了 👎</button>' +
+        "</div>";
+    } else {
+      html += '<p class="review-row"><span class="lbl">你的答案：</span>' + esc(ua || "（未作答）") + "</p>";
+      html += '<p class="review-row"><span class="lbl">正确答案：</span><span class="correct-ans">' + esc(correctText(q)) + "</span></p>";
+    }
+    if (q.note) html += '<p class="review-note">📝 ' + esc(q.note) + "</p>";
+    html += "</div>";
+    return html;
+  }
+
+  function bindJudgeEvents() {
+    document.querySelectorAll("#reviewList .judge-self .jbtn").forEach(function (b) {
+      b.onclick = function () {
+        var id = parseInt(b.parentNode.dataset.id, 10);
+        var v = b.dataset.v === "1";
+        state.judged[id] = v;
+        var res = computeResult();
+        saveEntry(res);
+        renderResult(res);
+      };
+    });
+  }
+
+  function renderScores() {
+    var list = load(SCORES_KEY, []);
+    var box = $("scoreSummary");
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">还没有成绩记录，先去练一练吧！💪</p>';
+      $("scoreList").innerHTML = "";
+      return;
+    }
+    var rates = list.map(function (e) { return e.rate; });
+    var best = Math.max.apply(null, rates);
+    var avg = Math.round(rates.reduce(function (a, b) { return a + b; }, 0) / rates.length);
+    var last = list[list.length - 1];
+    box.innerHTML =
+      '<div class="s-card"><b>' + list.length + '</b><span>练习次数</span></div>' +
+      '<div class="s-card"><b>' + best + '%</b><span>最高正确率</span></div>' +
+      '<div class="s-card"><b>' + avg + '%</b><span>平均正确率</span></div>' +
+      '<div class="s-card"><b>' + last.rate + '%</b><span>最近一次</span></div>';
+    $("scoreList").innerHTML = list.slice().reverse().map(function (e, idx) {
+      var n = list.length - idx;
+      return '<div class="score-row"><span class="s-idx">第 ' + n + " 次</span><span>" + esc(e.label) + "</span><span>" + fmtTime(e.t) + "</span><span>" + e.correct + "/" + e.scoreable + " 对</span><span class='s-rate'>" + e.rate + "%</span></div>";
+    }).join("");
+  }
+
+  function renderWrong() {
+    var ids = load(WRONG_KEY, []);
+    var list = ids.map(function (id) { return BANK.find(function (q) { return q.id === id; }); }).filter(Boolean);
+    var box = $("wrongList");
+    if (!list.length) {
+      box.innerHTML = '<p class="empty">太棒了！目前还没有错题 🎉</p>';
+      $("btnWrongQuiz").style.display = "none";
+      return;
+    }
+    $("btnWrongQuiz").style.display = "";
+    box.innerHTML = list.map(function (q) {
+      return '<div class="review-item bad"><div class="review-head"><span class="badge ' + q.type + '">' + (TYPE_LABELS[q.type] || q.type) + "</span><span class='review-num'>第 " + q.id + " 题</span></div>" +
+        '<p class="review-q">' + esc(q.q) + "</p>" +
+        '<p class="review-row"><span class="lbl">正确答案：</span><span class="correct-ans">' + esc(correctText(q)) + "</span></p>" +
+        (q.note ? '<p class="review-note">📝 ' + esc(q.note) + "</p>" : "") + "</div>";
+    }).join("");
+  }
+
+  /* ---- 事件绑定 ---- */
+  $("btnStart").onclick = function () {
+    var t = $("setupType").value;
+    var label = t === "all" ? "全部题型" : TYPE_LABELS[t];
+    startQuiz(buildPool(), label);
+  };
+  $("btnPrev").onclick = function () {
+    if (state.current > 0) { state.current--; renderQuiz(); }
+  };
+  $("btnNext").onclick = function () {
+    if (state.current < state.questions.length - 1) { state.current++; renderQuiz(); }
+    else { submitQuiz(); }
+  };
+  $("btnSubmit").onclick = function () {
+    if (state.questions.length) submitQuiz();
+  };
+  $("btnAgain").onclick = function () { startQuiz(state.questions.slice(), state.settings.label); };
+  $("btnRetryWrong").onclick = function () {
+    var pool = state.wrongIds.map(function (id) { return BANK.find(function (q) { return q.id === id; }); }).filter(Boolean);
+    startQuiz(pool, "错题重练");
+  };
+  $("btnHome").onclick = function () { showView("home"); };
+  $("btnWrongQuiz").onclick = function () {
+    var ids = load(WRONG_KEY, []);
+    var pool = ids.map(function (id) { return BANK.find(function (q) { return q.id === id; }); }).filter(function (q) { return q && !q.pending; });
+    startQuiz(pool, "错题重练");
+  };
+  $("btnClearScores").onclick = function () {
+    if (confirm("确定要清空全部成绩记录吗？")) { save(SCORES_KEY, []); renderScores(); toast("成绩记录已清空"); }
+  };
+  $("btnClearWrong").onclick = function () {
+    if (confirm("确定要清空错题本吗？")) { save(WRONG_KEY, []); renderWrong(); toast("错题本已清空"); }
+  };
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    b.onclick = function () { showView(b.dataset.view); };
+  });
+
+  renderHomeStats();
+  showView("home");
+})();
+</script>
+</body>
+</html>
